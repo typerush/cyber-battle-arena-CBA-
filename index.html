@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<title>Cyber Battle Arena</title>
+<meta property="og:title" content="Cyber Battle Arena" />
+<meta property="og:description" content="An epic battle game! Test your skills!" />
+<meta property="og:image" content="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" />
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="game-layout">
+  <div class="game-wrapper">
+    <div class="game-container" id="gameContainer">
+      <div class="header">
+        <div class="health-bar-container">
+          <span class="health-label">HEALTH</span>
+          <div class="health-bar">
+            <div class="health-fill" id="playerHealth" style="width: 100%"></div>
+            <div class="health-text" id="healthText">100/100</div>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        
+        <div class="stat-item">
+          <span class="stat-label">WAVE</span>
+          <span class="stat-value" id="wave">1</span>
+        </div>
+        
+        <div class="stat-item">
+          <span class="stat-label">ENEMIES</span>
+          <span class="stat-value" id="enemies">0</span>
+        </div>
+      </div>
+
+      <div class="arena" id="arena">
+        <div class="grid-overlay"></div>
+        <div class="player" id="player"></div>
+        <div class="shield" id="shield" style="display: none;"></div>
+        <div class="level-up-effect" id="levelUpEffect"></div>
+        <div class="pause-indicator" id="pauseIndicator">PAUSED</div>
+        
+        <!-- Enhanced Mobile Key Hints -->
+        <div class="mobile-key-hints" id="mobileKeyHints">
+          <div class="key-hint">
+            <div class="key-hint-icon">↑↓←→</div>
+            <div class="key-hint-text">Move</div>
+          </div>
+          <div class="key-hint">
+            <div class="key-hint-icon">SPACE</div>
+            <div class="key-hint-text">Fire</div>
+          </div>
+          <div class="key-hint">
+            <div class="key-hint-icon">X</div>
+            <div class="key-hint-text">Special</div>
+          </div>
+          <div class="key-hint">
+            <div class="key-hint-icon">P</div>
+            <div class="key-hint-text">Pause</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="special-cooldown">
+        <div class="special-cooldown-fill" id="specialCooldown" style="width: 100%"></div>
+      </div>
+
+      <div class="controls">
+        <div class="arrow-controls">
+          <div class="control-btn arrow-up" id="upBtn">▲</div>
+          <div class="control-btn arrow-down" id="downBtn">▼</div>
+          <div class="control-btn arrow-left" id="leftBtn">◀</div>
+          <div class="control-btn arrow-right" id="rightBtn">▶</div>
+        </div>
+        <div class="control-btn fire-btn" id="fireBtn">🔥</div>
+        <div class="control-btn special" id="specialBtn">💥</div>
+      </div>
+
+      <div class="wave-indicator" id="waveIndicator"></div>
+      <div class="combo-indicator" id="comboIndicator"></div>
+
+      <div class="menu-overlay" id="startMenu">
+        <h1 class="menu-title">⚔️ CYBER BATTLE</h1>
+        <div class="controls-container">
+          <h2 class="controls-title">🎮 CONTROLS</h2>
+          <div class="controls-grid">
+            <div class="control-item">
+              <span class="key">↑↓←→</span>
+              <span class="key-desc">Move</span>
+            </div>
+            <div class="control-item">
+              <span class="key">SPACE</span>
+              <span class="key-desc">Fire</span>
+            </div>
+            <div class="control-item">
+              <span class="key">X</span>
+              <span class="key-desc">Special Attack</span>
+            </div>
+            <div class="control-item">
+              <span class="key">P</span>
+              <span class="key-desc">Pause</span>
+            </div>
+          </div>
+          <div class="controls-grid">
+            <div class="control-item">
+              <span class="key">GREEN</span>
+              <span class="key-desc">Health +30</span>
+            </div>
+            <div class="control-item">
+              <span class="key">PURPLE</span>
+              <span class="key-desc">Rapid Fire</span>
+            </div>
+            <div class="control-item">
+              <span class="key">BLUE</span>
+              <span class="key-desc">Shield</span>
+            </div>
+            <div class="control-item">
+              <span class="key">WAVE</span>
+              <span class="key-desc">Health +20</span>
+            </div>
+          </div>
+        </div>
+        <button class="menu-btn" id="startBtn">START GAME</button>
+        <button class="leaderboard-btn" id="viewLeaderboardBtn">🏆 LEADERBOARD</button>
+      </div>
+
+      <div class="menu-overlay" id="nameInputMenu" style="display: none;">
+        <div class="name-input-container">
+          <div class="new-high-score">🎉 NEW HIGH SCORE! 🎉</div>
+          <h2 class="name-input-title">ENTER YOUR NAME</h2>
+          <input type="text" class="name-input" id="playerNameInput" placeholder="Your name" maxlength="20">
+          <div class="name-input-buttons">
+            <button class="name-input-btn" id="saveScoreBtn">SAVE</button>
+            <button class="name-input-btn skip" id="skipSaveBtn">SKIP</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-overlay" id="leaderboardMenu" style="display: none;">
+        <div class="leaderboard-container">
+          <h2 class="leaderboard-title">🏆 TOP 5 PLAYERS</h2>
+          <ul class="leaderboard-list" id="leaderboardList">
+            <!-- Leaderboard items will be dynamically added here -->
+          </ul>
+          <button class="menu-btn" id="backFromLeaderboardBtn">BACK</button>
+        </div>
+      </div>
+
+      <div class="menu-overlay" id="gameOverMenu" style="display: none;">
+        <h1 class="menu-title">💀 GAME OVER</h1>
+        <p class="menu-subtitle">Final Score: <span id="finalScore">0</span><br>Waves Survived: <span id="finalWave">1</span></p>
+        <button class="menu-btn" id="restartBtn">PLAY AGAIN</button>
+        <button class="leaderboard-btn" id="viewLeaderboardFromGameOverBtn">🏆 LEADERBOARD</button>
+        <div class="high-score">High Score: <span id="gameOverHighScore">0</span></div>
+      </div>
+      
+      <div class="success-message" id="successMessage">Score saved successfully!</div>
+      <div class="encouragement-message" id="encouragementMessage"></div>
+      <div class="bangla-quote" id="banglaQuote"></div>
+    </div>
+    
+    <div class="sound-toggle" id="soundToggle">🔊</div>
+  </div>
+  
+  <div class="leaderboard-panel" id="leaderboardPanel">
+    <button class="leaderboard-toggle" id="leaderboardToggle">🏆</button>
+    <div class="leaderboard-content">
+      <h2 class="leaderboard-title">TOP PLAYERS</h2>
+      <ul class="leaderboard-list" id="sideLeaderboardList">
+        <!-- Leaderboard items will be dynamically added here -->
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
